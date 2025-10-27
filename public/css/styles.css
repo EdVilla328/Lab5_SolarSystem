@@ -1,3 +1,44 @@
-/* body{ */
-    /* text-align:center; */
-/* } */
+body{
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    line-height: 1.6;
+    color:blue;
+    margin:0;
+}
+
+h1, h2 {
+    color:gold;
+}
+
+.planet-container{
+    display: flex;
+}
+
+.planet-text{
+    flex:1;
+}
+
+.planet-text ul{
+    list-style: none;
+    padding:0;
+}
+
+.planet-text li{
+    margin:0;
+}
+
+.planet-image{
+flex:1;
+text-align: center;
+}
+
+.planet-image img{
+    max-width: 100%;
+    height:auto;
+    border-radius: 8px;
+}
+
+footer{
+    text-align: center;
+    color:red;
+}

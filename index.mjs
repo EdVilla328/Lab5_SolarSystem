@@ -12,32 +12,33 @@ app.get('/',async (req, res) => {
    let response= await fetch(url);
    let data = await response.json();
    console.log(data);
-   let randomImage = data.hits[0].webformatURL;
-   res.render('home.ejs',{data})
+   let randomImage = data.hits[Math.floor(Math.random() * 49) + 1].webformatURL;
+   res.render('home.ejs',{randomImage})
 });
 
 
-app.get('/planet', (req, res) => {
-   let planet_name = req.query.planetName;
-   let planetInfo = solarSystem[`get${planet_name}`]();
-   //console.log(planetInfo);
-   res.render('planetInfo.ejs', {planetInfo, planet_name});
+ app.get('/planet', (req, res) => {
+    let planet_name = req.query.planetName;
+    let planetInfo = solarSystem[`get${planet_name}`]?.() || {};
+
+    let local= `/img/${planet_name.toLowerCase()}.jpg`;
+    if(planet_name == 'Mars' || planet_name== 'Jupiter'){
+      planetInfo.image = local; 
+    } else if (!planetInfo.image){
+      planetInfo.image=local;
+      }
+    //console.log(planetInfo);
+    res.render('planetInfo.ejs', {planetInfo, planet_name});
+ });
+
+
+app.get('/object', (req, res) => {
+   let object_name = req.query.objectName;
+   let data = solarSystem[`get${object_name}`]();
+   let objectInfo ={...data,name:object_name};
+   res.render('objectinfo.ejs', {objectInfo});
 });
 
-
-// //mercury route
-// app.get('/mercury', (req, res) => {
-//    let planetInfo = solarSystem.getMercury();
-//    console.log(planetInfo);
-//    res.render('mercury.ejs', {planetInfo});
-// });
-
-// //venus route
-// app.get('/venus', (req, res) => {
-//    let planetInfo = solarSystem.getVenus();
-//    console.log(planetInfo);
-//    res.render('venus.ejs', {planetInfo});
-// });
 
 
 app.listen(3000, () => {

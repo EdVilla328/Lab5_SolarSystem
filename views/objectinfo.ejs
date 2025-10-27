@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href= "/css/styles.css" rel="stylesheet">
+    <%- include("partials/head.ejs") %>
+</head>
+<body>
+<%- include("partials/nav.ejs") %>
+
+<h2 class = "name"><%= objectInfo.name%></h2>
+<% if(objectInfo.name =='Asteroids') { %>
+<div id="asteroid"><p> <%= objectInfo.def%></p></div>
+<img class = "image" src = "<%= objectInfo.image %>">
+
+<% } else if (objectInfo.name =='Comets') { %>
+<div id="comet"><p> <%= objectInfo.def%></p></div>
+<img class = "image" src = "<%= objectInfo.image %>">
+
+<%} %>
+
+
+
+    <footer>
+        <%-include("partials/footer.ejs")%>
+    </footer>
+</body>
+</html>
